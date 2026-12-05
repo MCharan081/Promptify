@@ -30,7 +30,7 @@
 - pip install flask requests python-dotenv
 
 3. Set Up Environment Variables
-- Create a .env file in the project folder
+- Create a .env file inside the project folder and add the following ->
 - SANDBASE_API_KEY=your_sandbase_api_key_here
 - FLASK_SECRET_KEY=your_random_secret_key_here
 
