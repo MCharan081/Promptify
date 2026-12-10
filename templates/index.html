@@ -305,7 +305,7 @@ textarea { resize: vertical; min-height: 120px; }
       <textarea id="inp" placeholder="start typing..."></textarea>
     </div>
     <div class="btn-row">
-      <button class="btn btn-s" id="bGen"><i class="fa-solid fa-shuffle"></i> Build Prompt</button>
+      <button class="btn" id="bGen" style="background: #0d9488; color: white; border: none;"><i class="fa-solid fa-shuffle"></i> Build Prompt</button>
       <button class="btn btn-s" id="bEnh"><i class="fa-solid fa-wand-magic-sparkles"></i> Improve Prompt</button>
     </div>
     
@@ -331,16 +331,16 @@ textarea { resize: vertical; min-height: 120px; }
   </div>
 
             <!-- HISTORY -->
-  <div id="v-history" class="view-panel">
+    <div id="v-history" class="view-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
       <h2>Activity History</h2>
-      <button class="bx del" id="clearHistBtn"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+      <button class="bx del" id="clearHistBtn"><i class="fa-solid fa-trash-can"></i> Clear Activity</button>
     </div>
     <input type="text" id="searchHist" placeholder="Search history prompts..." style="margin-bottom:16px; max-width:300px;">
     <div class="empty" id="searchHistNotFound" style="display:none;"><i class="fa-solid fa-magnifying-glass"></i>No matching prompts found</div>
     <div class="empty" id="he"><i class="fa-solid fa-clock-rotate-left"></i>Your history is empty</div>
     <div id="hl" class="list-container"></div>
-  </div>
+  </div> 
 
   <!-- SAVED -->
   <div id="v-saved" class="view-panel">
@@ -855,7 +855,7 @@ if(!$('authGateway')){
          $('ph').textContent = "Nothing Generated Yet.";
       }
     }catch(e){
-      toast('Could not connect to Promptify API','er');
+      toast('Could not connect to SubQ AI API','er');
       $('ph').textContent = "Nothing Generated Yet.";
     }
     loadState($('bGen'),0);
@@ -879,7 +879,7 @@ if(!$('authGateway')){
          $('ph').textContent = "Nothing Generated Yet.";
       }
     }catch(e){
-      toast('Could not connect to Promptify API','er');
+      toast('Could not connect to SubQ AI API','er');
       $('ph').textContent = "Nothing Generated Yet.";
     }
     loadState($('bEnh'),0);
