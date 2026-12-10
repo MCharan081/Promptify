@@ -13,9 +13,20 @@ from dotenv import load_dotenv
 # ============================================================
 load_dotenv()
 
-API_KEY = os.getenv("SANDBASE_API_KEY")
-API_URL = "https://api.sandbase.ai/v1/chat/completions"
-MODEL = "deepseek/deepseek-v4.1-flash"
+# ============================================================
+# CONFIGURATION
+# ============================================================
+load_dotenv()
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+load_dotenv()
+
+# 1. Your API Key
+API_KEY = "sk-proj-3RpRdRR9pFCkKFMeMJMcWvoE1HPatzwM"
+API_URL = "https://api.subq.ai/v1/chat/completions" 
+MODEL = "subq-savant-1.4"
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE_DIR, "promptify.db")
 
@@ -222,9 +233,9 @@ def extract_ai_text(result):
         return "\n".join(parts).strip() or None
     return None
 
-def call_sandbase(instruction):
+def call_subq(instruction):
     if not API_KEY:
-        raise Exception("SANDBASE_API_KEY is missing. Check your .env file.")
+        raise Exception("SUBQ_API_KEY is missing. Check your app.py file.")
 
     headers = {
         "Authorization": f"Bearer {API_KEY}",
@@ -232,13 +243,12 @@ def call_sandbase(instruction):
     }
 
     data = {
-    "model": MODEL,
-    "messages": [{"role": "user", "content": instruction}],
-    "temperature": 0.2,
-    "max_tokens": 2000,
-    "reasoning_effort": "none",
-    "stream": False,
-}
+        "model": MODEL,
+        "messages": [{"role": "user", "content": instruction}],
+        "temperature": 1,
+        "max_tokens": 2000,
+        "stream": False,
+    }
 
     for attempt in range(2):
         try:
@@ -250,25 +260,25 @@ def call_sandbase(instruction):
                     continue
 
             if not response.ok:
-                raise Exception(f"SandBase API error {response.status_code}: {response.text[:500]}")
+                raise Exception(f"SubQ API error {response.status_code}: {response.text[:500]}")
 
             try:
                 result = response.json()
             except ValueError:
-                raise Exception("SandBase returned an invalid JSON response.")
+                raise Exception("SubQ returned an invalid JSON response.")
 
             content = extract_ai_text(result)
             if not content:
-                raise Exception(f"SandBase returned no usable text. Response: {str(result)[:500]}")
+                raise Exception(f"SubQ returned no usable text. Response: {str(result)[:500]}")
 
             return content
 
         except requests.exceptions.Timeout:
-            raise Exception("SandBase request timed out.")
+            raise Exception("SubQ request timed out.")
         except requests.exceptions.RequestException as e:
-            raise Exception(f"SandBase connection failed: {e}")
+            raise Exception(f"SubQ connection failed: {e}")
 
-    raise Exception("SandBase is temporarily unavailable. Please try again.")
+    raise Exception("SubQ is temporarily unavailable. Please try again.")
 
 # ============================================================
 # ROUTES: AUTH & PROFILE
@@ -511,7 +521,7 @@ Use simple English and concise wording. Return ONLY the final prompt.
 Do not add explanations, notes, headings, or commentary.
 """
     try:
-        prompt = call_sandbase(instruction)
+        prompt = call_subq(instruction)
     except Exception as e:
         app.logger.error("AI generation failed: %s", e)
         return jsonify({"error": "Unable to generate your prompt right now."}), 503
@@ -561,7 +571,7 @@ Return ONLY the improved prompt. Use simple English. Be concise.
 Do not add notes or commentary.
 """
     try:
-        improved = call_sandbase(instruction)
+        improved = call_subq(instruction)
     except Exception as e:
         app.logger.error("AI enhancement failed: %s", e)
         return jsonify({"error": "Unable to improve your prompt right now."}), 503
